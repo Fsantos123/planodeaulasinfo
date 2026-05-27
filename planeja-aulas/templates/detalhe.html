@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ aula['titulo'] }} · Planeja Aulas{% endblock %}
+{% block content %}
+<article class="detalhe">
+  <header>
+    <span class="tag">{{ aula['disciplina'] }}</span>
+    <span class="data">{{ aula['data'] }} · {{ aula['duracao'] }} min · Turma {{ aula['turma'] }}</span>
+  </header>
+  <h1>{{ aula['titulo'] }}</h1>
+
+  {% if aula['objetivos'] %}<section><h3>Objetivos</h3><p>{{ aula['objetivos'] }}</p></section>{% endif %}
+  {% if aula['conteudo'] %}<section><h3>Conteúdo</h3><p>{{ aula['conteudo'] }}</p></section>{% endif %}
+  {% if aula['recursos'] %}<section><h3>Recursos</h3><p>{{ aula['recursos'] }}</p></section>{% endif %}
+  {% if aula['avaliacao'] %}<section><h3>Avaliação</h3><p>{{ aula['avaliacao'] }}</p></section>{% endif %}
+
+  <div class="acoes">
+    <a class="btn ghost" href="{{ url_for('index') }}">Voltar</a>
+    <a class="btn" href="{{ url_for('editar_aula', aula_id=aula['id']) }}">Editar</a>
+    <form method="post" action="{{ url_for('excluir_aula', aula_id=aula['id']) }}" onsubmit="return confirm('Excluir esta aula?');">
+      <button class="btn danger" type="submit">Excluir</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

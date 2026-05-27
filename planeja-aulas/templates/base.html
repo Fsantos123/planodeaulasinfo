@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Planeja Aulas{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-inner">
+      <a href="{{ url_for('index') }}" class="marca">📘 Planeja Aulas</a>
+      <nav>
+        <a href="{{ url_for('index') }}">Minhas aulas</a>
+        <a class="btn" href="{{ url_for('nova_aula') }}">+ Nova aula</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="rodape">
+    <div class="container">Atividade acadêmica · Flask + HTML5 + CSS3</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Minhas aulas · Planeja Aulas{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Planejamento de aulas</h1>
+  <p>Organize objetivos, conteúdo, recursos e avaliação de cada aula em um só lugar.</p>
+</section>
+
+{% if aulas %}
+  <div class="grade">
+    {% for a in aulas %}
+      <article class="card">
+        <header>
+          <span class="tag">{{ a['disciplina'] }}</span>
+          <span class="data">{{ a['data'] }}</span>
+        </header>
+        <h2><a href="{{ url_for('ver_aula', aula_id=a['id']) }}">{{ a['titulo'] }}</a></h2>
+        <p class="meta">Turma {{ a['turma'] }} · {{ a['duracao'] }} min</p>
+        {% if a['objetivos'] %}<p class="resumo">{{ a['objetivos'][:140] }}{% if a['objetivos']|length > 140 %}…{% endif %}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="vazio">
+    <p>Você ainda não cadastrou nenhuma aula.</p>
+    <a class="btn" href="{{ url_for('nova_aula') }}">Cadastrar primeira aula</a>
+  </div>
+{% endif %}
+{% endblock %}

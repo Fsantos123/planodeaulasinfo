@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ acao }} aula · Planeja Aulas{% endblock %}
+{% block content %}
+<h1>{{ acao }} aula</h1>
+<form method="post" class="formulario">
+  <div class="linha">
+    <label>Título*
+      <input type="text" name="titulo" required value="{{ aula['titulo'] if aula else '' }}">
+    </label>
+  </div>
+  <div class="linha duas">
+    <label>Disciplina*
+      <input type="text" name="disciplina" required value="{{ aula['disciplina'] if aula else '' }}">
+    </label>
+    <label>Turma*
+      <input type="text" name="turma" required value="{{ aula['turma'] if aula else '' }}">
+    </label>
+  </div>
+  <div class="linha duas">
+    <label>Data*
+      <input type="date" name="data" required value="{{ aula['data'] if aula else '' }}">
+    </label>
+    <label>Duração (min)
+      <input type="number" name="duracao" min="5" max="300" value="{{ aula['duracao'] if aula else 50 }}">
+    </label>
+  </div>
+  <label>Objetivos de aprendizagem
+    <textarea name="objetivos" rows="3">{{ aula['objetivos'] if aula else '' }}</textarea>
+  </label>
+  <label>Conteúdo programático
+    <textarea name="conteudo" rows="4">{{ aula['conteudo'] if aula else '' }}</textarea>
+  </label>
+  <label>Recursos didáticos
+    <textarea name="recursos" rows="2">{{ aula['recursos'] if aula else '' }}</textarea>
+  </label>
+  <label>Forma de avaliação
+    <textarea name="avaliacao" rows="2">{{ aula['avaliacao'] if aula else '' }}</textarea>
+  </label>
+  <div class="acoes">
+    <a href="{{ url_for('index') }}" class="btn ghost">Cancelar</a>
+    <button type="submit" class="btn">Salvar</button>
+  </div>
+</form>
+{% endblock %}
